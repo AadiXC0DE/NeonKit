@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { PreviewShot } from "./preview-shot";
 import { cn } from "@/lib/utils";
 import { blockCategoryId, blockShot } from "@/registry/ids";

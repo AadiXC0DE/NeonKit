@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { Button } from "@/components/ui/button";
 import { Haze } from "@/components/ui/haze";
 import { NeonSign } from "@/components/ui/neon-sign";

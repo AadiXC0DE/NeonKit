@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { Avatar } from "@/components/ui/avatar";
 import { NeonText } from "@/components/ui/neon-text";
 import { ArrowUpRight } from "@/components/ui/icons";

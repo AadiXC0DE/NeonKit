@@ -1,5 +1,5 @@
 import type * as React from "react";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { siteConfig } from "@/config/site";
 import { currentVersion } from "@/registry";
 import { LogoMark } from "./logo";

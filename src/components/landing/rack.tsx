@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { Fader } from "@/components/ui/fader";
 import { HardwareSwitch } from "@/components/ui/hardware-switch";
 import { Knob } from "@/components/ui/knob";

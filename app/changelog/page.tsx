@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { PageShell } from "@/components/site/page-shell";
 import { PageHeader } from "@/components/site/prose";
 import { releases } from "@/config/changelog";

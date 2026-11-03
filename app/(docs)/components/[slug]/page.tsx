@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { notFound } from "next/navigation";
 import { componentCategoryId } from "@/components/site/category-id";
 import { CodeBlock } from "@/components/site/code-block";

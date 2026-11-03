@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { componentCategoryId } from "@/components/site/category-id";
 import { LiveDemo } from "@/components/site/live-preview";
 import { PreviewShot } from "@/components/site/preview-shot";

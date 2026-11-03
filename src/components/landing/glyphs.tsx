@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { icons } from "@/components/ui/icons";
 import { Plate, Readout, type Construction } from "@/registry/examples/icons/demo";
 import { cn } from "@/lib/utils";

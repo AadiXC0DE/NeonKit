@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { usePathname } from "next/navigation";
 import { ChevronRight } from "@/components/ui/icons";
 import { docsNav, type NavSection } from "@/config/nav";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { PreviewShot } from "@/components/site/preview-shot";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { PageShell } from "@/components/site/page-shell";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { CodeBlock } from "@/components/site/code-block";
 import { DocArticle } from "@/components/site/doc-article";
 import { H2, InlineCode, P, PageHeader, PagerLinks, textLink } from "@/components/site/prose";

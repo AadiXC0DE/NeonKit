@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { Knob } from "@/components/ui/knob";
 import { SevenSegment } from "@/components/ui/seven-segment";
 import { Switch } from "@/components/ui/switch";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/hover-link";
 import { notFound } from "next/navigation";
 import { BlockCard } from "@/components/site/block-gallery";
 import { BlockPreview } from "@/components/site/block-preview";
