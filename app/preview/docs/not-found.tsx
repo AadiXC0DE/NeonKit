@@ -1,4 +1,4 @@
-import Link from "@/components/site/hover-link";
+import Link from "next/link";
 import { ArrowRight } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
