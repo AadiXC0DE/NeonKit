@@ -22,7 +22,7 @@
   "rewrites": [{ "source": "/components/:slug.md", "destination": "/md/:slug" }],
   "headers": [
     {
-      "source": "/md/:slug",
+      "source": "/(components/[^/]+\.md|md/[^/]+)",
       "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
     }
   ]
