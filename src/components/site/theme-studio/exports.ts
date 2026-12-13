@@ -23,16 +23,10 @@ export function shareUrl(theme: Theme) {
   return `${siteConfig.url}/theme${qs ? `?${qs}` : ""}`;
 }
 
-export function registryItemUrl(theme: Theme) {
-  const qs = encodeTheme(theme);
-  return `${siteConfig.url}/r/theme${qs ? `?${qs}` : ""}`;
-}
+/** The site is a static export, so the theme item is a file the studio hands you, not a URL. */
+export const themeFile = "neonkit-theme.json";
 
-/** Shells read `?` and `&`, so a URL with a query goes in quotes. */
-export function installCommand(theme: Theme) {
-  const url = registryItemUrl(theme);
-  return `npx shadcn@latest add ${url.includes("?") ? `"${url}"` : url}`;
-}
+export const installCommand = `npx shadcn@latest add ./${themeFile}`;
 
 const motionRules = {
   reduced: { "animation-duration": "0.01ms !important", "animation-iteration-count": "1 !important" },

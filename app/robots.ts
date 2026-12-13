@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
+export const dynamic = "force-static";
+
 // Search engines and AI assistants are both welcome: the more places
 // NeonKit shows up, the better.
 const aiCrawlers = [

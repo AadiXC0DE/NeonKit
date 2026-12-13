@@ -129,7 +129,7 @@ export function llmsTxt() {
       `- [Installation](${siteConfig.url}/docs/installation): shadcn CLI, namespaced registry, manual setup`,
       `- [Theming](${siteConfig.url}/docs/theming): the --neon variable, palette and custom colors`,
       `- [Design language](${siteConfig.url}/docs/design): glow as light, when things glow, type, motion, radius, icon construction`,
-      `- [Theme Studio](${siteConfig.url}/theme): edit the palette, glow (--neon-glow), radius, surface and motion live; install the result with \`npx shadcn@latest add "${siteConfig.url}/r/theme?<query>"\``,
+      `- [Theme Studio](${siteConfig.url}/theme): edit the palette, glow (--neon-glow), radius, surface and motion live; download the result as neonkit-theme.json and install it with \`npx shadcn@latest add ./neonkit-theme.json\``,
       `- [Use with AI](${siteConfig.url}/docs/ai): MCP, Cursor, Copilot, v0 and prompts`,
     ].join("\n"),
     ...categories.flatMap((category) => [

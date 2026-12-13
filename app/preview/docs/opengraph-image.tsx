@@ -3,6 +3,8 @@ import { ImageResponse } from "next/og";
 import { brand, color, version } from "@/components/templates/docs/config";
 import { toNeonRgb } from "@/lib/neon";
 
+export const dynamic = "force-static";
+
 export const alt = `${brand} docs: containers from your lockfile, without a daemon`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

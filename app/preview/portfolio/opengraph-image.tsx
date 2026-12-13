@@ -2,6 +2,8 @@ import { ImageResponse } from "next/og";
 import { toNeonRgb } from "@/lib/neon";
 import { availability, brand, city, color, role } from "@/components/templates/portfolio/config";
 
+export const dynamic = "force-static";
+
 export const alt = `${brand}, ${role.toLowerCase()} in ${city}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

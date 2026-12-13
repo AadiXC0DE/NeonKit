@@ -8,7 +8,7 @@ import { Channels, Master, Readout } from "./desk";
 import { ExportPanel } from "./export-panel";
 import { shareUrl } from "./exports";
 import { Scene } from "./scene";
-import { accentOf, encodeTheme, isStock, stockTheme, type Theme } from "./state";
+import { accentOf, decodeTheme, encodeTheme, isStock, stockTheme, type Theme } from "./state";
 
 const wide = "(min-width: 1024px)";
 const subscribe = (onChange: () => void) => {
@@ -26,9 +26,17 @@ function useWide() {
   );
 }
 
-export function ThemeStudio({ initial }: { initial: Theme }) {
+export function ThemeStudio() {
   const isWide = useWide();
-  const [theme, setTheme] = React.useState(initial);
+  // The page is prerendered with the stock theme; a shared link's query string loads after hydration.
+  const [theme, setTheme] = React.useState(stockTheme);
+  const [loaded, setLoaded] = React.useState(false);
+  React.useEffect(() => {
+    // One read of the address bar after hydration; the static HTML can't know it.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTheme(decodeTheme(window.location.search));
+    setLoaded(true);
+  }, []);
   const [stock, setStock] = React.useState(false);
   const update = React.useCallback((fn: (t: Theme) => Theme) => setTheme(fn), []);
   const shown = stock ? stockTheme : theme;
@@ -36,6 +44,7 @@ export function ThemeStudio({ initial }: { initial: Theme }) {
 
   // The query string is the save file: every change lands in the address bar.
   React.useEffect(() => {
+    if (!loaded) return;
     const id = window.setTimeout(() => {
       const qs = encodeTheme(theme);
       const next = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
@@ -44,7 +53,7 @@ export function ThemeStudio({ initial }: { initial: Theme }) {
       }
     }, 120);
     return () => window.clearTimeout(id);
-  }, [theme]);
+  }, [theme, loaded]);
 
   // The desk and export are lit by the theme's own accent, at stock glow.
   const deskStyle = { "--neon-accent": accent.rgb } as React.CSSProperties;

@@ -2,6 +2,8 @@ import { ImageResponse } from "next/og";
 import { toNeonRgb } from "@/lib/neon";
 import { brand, color } from "@/components/templates/saas/config";
 
+export const dynamic = "force-static";
+
 export const alt = "Nightshift: deploys that land at 2am";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

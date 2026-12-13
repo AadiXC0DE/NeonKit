@@ -4,6 +4,8 @@ import { Screw, inventory, og, ogFonts } from "@/lib/og";
 import { blocks, templates } from "@/registry";
 import { siteConfig } from "@/config/site";
 
+export const dynamic = "force-static";
+
 export const alt = "NeonKit: neon UI components for React and Tailwind";
 export const size = og.size;
 export const contentType = "image/png";

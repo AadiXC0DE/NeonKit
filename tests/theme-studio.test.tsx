@@ -123,9 +123,8 @@ describe("exports", () => {
     expect(stock.cssVars.theme).toBeUndefined();
   });
 
-  it("quotes the install URL only when it has a query", () => {
-    expect(installCommand(stockTheme)).toMatch(/^npx shadcn@latest add https:\/\/\S+\/r\/theme$/);
-    expect(installCommand(custom)).toMatch(/^npx shadcn@latest add "https:\/\/\S+\/r\/theme\?p=.+&m=reduced"$/);
+  it("installs from the downloaded file and shares by query string", () => {
+    expect(installCommand).toBe("npx shadcn@latest add ./neonkit-theme.json");
     expect(shareUrl(custom)).toContain("/theme?p=brand.00ffaa");
   });
 });

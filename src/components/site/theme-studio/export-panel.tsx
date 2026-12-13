@@ -4,7 +4,7 @@ import * as React from "react";
 import { CodeBlock } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
 import { cn } from "@/lib/utils";
-import { globalsCss, installCommand, neonTs, registryJson, shareUrl, tailwindConfig } from "./exports";
+import { globalsCss, installCommand, neonTs, registryJson, shareUrl, tailwindConfig, themeFile } from "./exports";
 import { stockPalette, type Theme } from "./state";
 
 function Line({ label, value, children }: { label: string; value: string; children?: React.ReactNode }) {
@@ -22,6 +22,15 @@ function Line({ label, value, children }: { label: string; value: string; childr
   );
 }
 
+function download(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export function ExportPanel({ theme, className }: { theme: Theme; className?: string }) {
   const paletteChanged =
     theme.palette.length !== stockPalette.length ||
@@ -31,7 +40,7 @@ export function ExportPanel({ theme, className }: { theme: Theme; className?: st
     { filename: "app/globals.css", code: globalsCss(theme), language: "css" },
     { filename: "lib/neon.ts", code: neonTs(theme), language: "ts" },
     ...(theme.radius !== 100 ? [{ filename: "tailwind.config.js", code: tailwindConfig(theme), language: "js" }] : []),
-    { filename: "theme.json", code: registryJson(theme), language: "json" },
+    { filename: themeFile, code: registryJson(theme), language: "json" },
   ];
   const [file, setFile] = React.useState(files[0].filename);
   const active = files.some((f) => f.filename === file) ? file : files[0].filename;
@@ -44,11 +53,18 @@ export function ExportPanel({ theme, className }: { theme: Theme; className?: st
             Take it with you
           </h2>
           <p className="mt-4 max-w-[34rem] text-[15.5px] leading-[1.6] text-muted">
-            One command writes the variables into your globals.css
+            Download the theme file and one command writes the variables into your globals.css
             {paletteChanged ? " and your palette into lib/neon.ts" : ""}. Or copy the files by hand.
           </p>
         </div>
-        <Line label="Install with the shadcn CLI" value={installCommand(theme)}>
+        <Line label={`Download ${themeFile} into your project, then run`} value={installCommand}>
+          <button
+            type="button"
+            onClick={() => download(themeFile, registryJson(theme))}
+            className="inline-flex h-9 w-fit items-center rounded-lg border border-[rgb(var(--neon-accent)/0.3)] bg-[rgb(var(--neon-accent)/0.05)] px-3.5 text-[13.5px] text-[rgb(var(--neon-accent))] transition-colors hover:border-[rgb(var(--neon-accent)/0.6)] hover:bg-[rgb(var(--neon-accent)/0.1)]"
+          >
+            Download {themeFile}
+          </button>
           {paletteChanged && (
             <p className="text-[13px] leading-5 text-white/55">
               Components you add later ask to overwrite lib/neon.ts with the stock palette. Answer no.

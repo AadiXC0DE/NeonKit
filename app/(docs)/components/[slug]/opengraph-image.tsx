@@ -2,6 +2,8 @@ import { ImageResponse } from "next/og";
 import { Mark, og, ogFonts } from "@/lib/og";
 import { getItem, registry } from "@/registry";
 
+export const dynamic = "force-static";
+
 export const alt = "NeonKit component";
 export const size = og.size;
 export const contentType = "image/png";

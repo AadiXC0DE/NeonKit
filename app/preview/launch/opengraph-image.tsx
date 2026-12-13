@@ -3,6 +3,8 @@ import { ImageResponse } from "next/og";
 import { color, event } from "@/components/templates/launch/config";
 import { toNeonRgb } from "@/lib/neon";
 
+export const dynamic = "force-static";
+
 export const alt = "Low Light 2027: interface craft, after dark. Rotterdam, 19 March 2027.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
